@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Gráfico de Sectores</title>
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript">
+      google.charts.load('current', {'packages':['corechart']});
+      google.charts.setOnLoadCallback(drawChart);
+
+      function drawChart() {
+        var data = google.visualization.arrayToDataTable([
+          ['Gasto', 'Soles'],
+          ['Comida', 200],
+          ['Transporte', 100],
+          ['Servicios', 50],
+          ['Entretenimiento', 80],
+          ['Salud', 40]
+        ]);
+
+        var options = {
+          title: 'Finanzas',
+          titleTextStyle: { fontSize: 40 },
+          width: '100%',
+          height: 400
+        };
+
+        var chart = new google.visualization.PieChart(document.getElementById('chart_div'));
+        chart.draw(data, options);
+      }
+    </script>
+  </head>
+  <body>
+    <div id="chart_div"></div>
+  </body>
+</html>
